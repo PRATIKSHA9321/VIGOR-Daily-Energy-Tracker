@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Log Daily Metrics</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="bg-light p-4">
+    <div class="container" style="max-width: 550px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h2 class="mb-2 text-center fw-bold">Daily Wellness Log</h2>
+        <p class="text-muted text-center mb-4">Enter your metrics for today to update your body energy analysis.</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label class="form-label fw-bold">🎯 What is your core focus goal today?</label>
+                {{ form.today_goal }}
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">🚰 Water Intake (ml)</label>
+                    {{ form.water_intake_ml }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">😴 Sleep Duration (Hours)</label>
+                    {{ form.sleep_hours }}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">💼 Work/Study Time (Hours)</label>
+                    {{ form.working_hours }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold">🏃‍♂️ Exercise Time (Minutes)</label>
+                    {{ form.exercise_time_minutes }}
+                </div>
+            </div>
+
+            <div class="card p-3 bg-light border-0 my-3">
+                <h6 class="fw-bold mb-2">🍽️ Meal Tracking</h6>
+                <p class="text-muted small mb-3">Check the box only if you missed or skipped that meal today:</p>
+                
+                <div class="form-check form-switch mb-2">
+                    {{ form.missed_breakfast }}
+                    <label class="form-check-labelms-2">I skipped Breakfast</label>
+                </div>
+                <div class="form-check form-switch mb-2">
+                    {{ form.missed_lunch }}
+                    <label class="form-check-label ms-2">I skipped Lunch</label>
+                </div>
+                <div class="form-check form-switch mb-0">
+                    {{ form.missed_dinner }}
+                    <label class="form-check-label ms-2">I skipped Dinner</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg fs-6 fw-bold mt-2">Update Energy Score</button>
+            <a href="{% url 'dashboard' %}" class="btn btn-link w-100 text-center mt-2 text-decoration-none text-muted small">Discard Changes</a>
+        </form>
+    </div>
+</body>
+</html>
